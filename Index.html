@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Te amo Sofi</title>
+<style>
+body{
+    margin:0;
+    background:black;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+}
+.corazon{
+    position: fixed;
+    color:#ff6fa5;
+    font-size:50px;
+    top:-60px; /* empieza fuera de la pantalla */
+    animation-name:caer;
+    animation-timing-function:linear;
+}
+
+/* Texto */
+h1{
+    position:absolute;
+    top:20px;
+    width:100%;
+    text-align:center;
+    color:#ff9ecb;
+    font-size:42px;
+    text-shadow:0 0 10px pink;
+    animation:brillo 2s infinite alternate;
+}
+
+/* Animación de brillo */
+@keyframes brillo{
+    0%{
+        text-shadow:0 0 10px pink, 0 0 20px pink;
+        transform:scale(1);
+    }
+    100%{
+        text-shadow:0 0 20px #ff4da6, 0 0 40px #ff4da6, 0 0 60px pink;
+        transform:scale(1.05);
+    }
+}
+
+/* SOBRE */
+.sobre{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:220px;
+    height:150px;
+    cursor:pointer;
+    z-index:10;
+}
+
+.base{
+    width:100%;
+    height:100%;
+    background:#a67c52;
+    position:absolute;
+}
+
+.tapa{
+    width:100%;
+    height:100%;
+    background:#8b5e3c;
+    position:absolute;
+    clip-path:polygon(0 0, 50% 60%, 100% 0);
+    transform-origin:top;
+    transition:1s;
+}
+
+/* Ramo */
+.ramo{
+    position:absolute;
+    top:55%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    opacity:0;
+    transition:1.2s;
+}
+
+/*  LATIDO DEL RAMO  */
+@keyframes latido{
+    0%{ transform:translate(-50%,-50%) scale(1); }
+    25%{ transform:translate(-50%,-50%) scale(1.05); }
+    50%{ transform:translate(-50%,-50%) scale(0.98); }
+    75%{ transform:translate(-50%,-50%) scale(1.06); }
+    100%{ transform:translate(-50%,-50%) scale(1); }
+}
+
+/* Flor */
+.flor{
+    position:absolute;
+    width:120px;
+    height:120px;
+}
+
+.petalo{
+    position:absolute;
+    width:35px;
+    height:80px;
+    background:linear-gradient(to bottom, #fff176, #fbc02d);
+    border-radius:50% 50% 40% 40%;
+    transform-origin:center 70%;
+    box-shadow:0 0 5px rgba(255,255,0,0.5);
+}
+
+.centro{
+    position:absolute;
+    width:55px;
+    height:55px;
+    background:radial-gradient(circle, #6d4c41, #3e2723);
+    border-radius:50%;
+    top:32px;
+    left:32px;
+    z-index:3;
+    box-shadow:inset 0 0 8px black;
+}
+
+.centro::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background-image:radial-gradient(#2d1b12 1px, transparent 1px);
+    background-size:6px 6px;
+    opacity:0.4;
+    border-radius:50%;
+}
+
+.tallo{
+    position:absolute;
+    width:6px;
+    height:140px;
+    background:linear-gradient(#2e7d32, #1b5e20);
+    left:57px;
+    top:100px;
+    z-index:0;
+}
+
+.hoja{
+    position:absolute;
+    width:30px;
+    height:20px;
+    background:linear-gradient(#4caf50, #2e7d32);
+    border-radius:50%;
+}
+
+.hoja1{ top:140px; left:30px; transform:rotate(-30deg);}
+.hoja2{ top:160px; left:70px; transform:rotate(30deg);}
+
+.envoltura{
+    position:absolute;
+    width:400px;
+    height:350px;
+    background:linear-gradient(#a67c52,#6d4c41);
+    clip-path:polygon(50% 100%, 0% 30%, 100% 30%);
+    top:25px;
+    left:-140px;
+    z-index:2;
+    box-shadow:0 0 15px rgba(0,0,0,0.5);
+}
+
+/* CORAZONES */
+.corazon{
+    position:absolute;
+    bottom:0;
+    width:6px;
+    height:6px;
+    background:gold;
+    border-radius:50%;
+    opacity:0.8;
+    filter:blur(1px);
+    color:#ff6fa5;
+    font-size:50px;
+    top:-50px; /* asegura que inicie desde arriba */
+    animation:caer linear forwards;
+}
+
+@keyframes caer{
+    0%{ transform: translateY(0); }
+    100%{ transform: translateY(110vh); }
+}
+
+/*  PARTÍCULAS DORADAS  */
+.particula{
+    position:absolute;
+    bottom:0;
+    width:6px;
+    height:6px;
+    background:gold;
+    border-radius:50%;
+    opacity:0.8;
+    filter:blur(1px);
+    animation:subir 6s linear infinite;
+}
+
+@keyframes subir{
+    0%{
+        transform:translateY(0) scale(1);
+        opacity:0;
+    }
+    20%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-300px) scale(0.5);
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+
+<h1>Te amo mucho Sofi</h1>
+
+<div class="sobre" onclick="abrirSobre()">
+    <div class="base"></div>
+    <div class="tapa" id="tapa"></div>
+</div>
+
+<div class="ramo">
+
+<!-- Flor 1 -->
+<div class="flor" style="left:-130px; top:-40px;">
+    <div class="centro"></div>
+    <div class="tallo"></div>
+    <div class="hoja hoja1"></div>
+    <div class="hoja hoja2"></div>
+</div>
+
+<!-- Flor 2 -->
+<div class="flor" style="left:0px; top:-90px;">
+    <div class="centro"></div>
+    <div class="tallo"></div>
+    <div class="hoja hoja1"></div>
+    <div class="hoja hoja2"></div>
+</div>
+
+<!-- Flor 3 -->
+<div class="flor" style="left:130px; top:-40px;">
+    <div class="centro"></div>
+    <div class="tallo"></div>
+    <div class="hoja hoja1"></div>
+    <div class="hoja hoja2"></div>
+</div>
+
+<div class="envoltura"></div>
+</div>
+
+<script>
+function crearPetalos(){
+    let html="";
+    for(let i=0;i<14;i++){
+        let rot=i*(360/14);
+        let scale=0.9+Math.random()*0.2;
+        html+=`<div class="petalo" style="
+            transform:rotate(${rot}deg) scale(${scale});
+            left:42px;
+            top:0;
+        "></div>`;
+    }
+    return html;
+}
+
+// Añadir pétalos a cada flor
+document.querySelectorAll('.flor').forEach(flor=>{
+    flor.innerHTML += crearPetalos();
+});
+
+// FUNCIONES SOBRE Y RAMO
+function abrirSobre(){
+    document.getElementById("tapa").style.transform="rotateX(180deg)";
+
+    setTimeout(()=>{
+        document.querySelector(".sobre").style.display="none";
+
+        const ramo = document.querySelector(".ramo");
+        ramo.style.opacity="1";
+        ramo.style.transform="translate(-50%,-50%) scale(1)";
+        ramo.style.animation="latido 1.5s infinite";
+    },800);
+}
+
+// CREAR CORAZONES
+function crearCorazon(){
+    const c = document.createElement("div");
+    c.classList.add("corazon");
+    c.innerHTML = "";
+    c.style.left = Math.random() * window.innerWidth + "px";
+    c.style.animationDuration = (3 + Math.random()*3) + "s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),6000);
+}
+setInterval(crearCorazon,250);
+
+// CREAR PARTÍCULAS DORADAS
+function crearParticula(){
+    const p = document.createElement("div");
+    p.classList.add("particula");
+    p.style.left = Math.random()*100 + "vw";
+    p.style.animationDuration = (3 + Math.random()*2) + "s";
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),5000);
+}
+setInterval(crearParticula,150);
+</script>
+
+</body>
+</html>
